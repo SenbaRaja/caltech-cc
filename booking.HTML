@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book Repair — Caltech Computers</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body {
+  background: #f4f8ff;
+  font-family: "Poppins", sans-serif;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  background: #0052CC;
+  color: white;
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.header .brand {
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+.logo {
+  background: white;
+  color: #0052CC;
+  border-radius: 50%;
+  padding: 6px 12px;
+  margin-right: 10px;
+  font-weight: bold;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 24px;
+  font-size: 0.95rem;
+}
+nav a.active, nav a:hover {
+  text-decoration: underline;
+}
+
+/* FORM */
+.booking-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+.booking-box {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  padding: 40px 30px;
+  max-width: 450px;
+  width: 100%;
+}
+.booking-box h2 {
+  text-align: center;
+  color: #0052CC;
+  margin-bottom: 30px;
+  letter-spacing: 0.5px;
+}
+.form-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  background: #f9fbff;
+  color: #222;
+  transition: 0.3s;
+}
+input:focus, textarea:focus {
+  border-color: #008CFF;
+  background: #fff;
+  outline: none;
+}
+label {
+  position: absolute;
+  top: -8px;
+  left: 12px;
+  background: white;
+  padding: 0 6px;
+  font-size: 13px;
+  color: #0052CC;
+}
+button {
+  width: 100%;
+  background: linear-gradient(90deg, #0052CC, #008CFF);
+  border: none;
+  color: white;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* FOOTER */
+footer {
+  background: #0052CC;
+  color: white;
+  text-align: center;
+  padding: 16px;
+  font-size: 14px;
+}
+
+/* SUCCESS POPUP */
+#popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  padding: 30px 40px;
+  text-align: center;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 9999;
+}
+#popup.active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+#popup h3 {
+  color: #008C55;
+  margin-bottom: 8px;
+}
+#popup p {
+  color: #333;
+  font-size: 15px;
+}
+#popup button {
+  margin-top: 15px;
+  background: #0052CC;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#popup button:hover {
+  background: #0075FF;
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="brand"><span class="logo">CC</span> Caltech Computers</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="booking.html" class="active">Book Repair</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="booking-wrapper">
+  <div class="booking-box">
+    <h2>Book Your Laptop Repair</h2>
+    <form id="bookingForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" required>
+      </div>
+      <div class="form-group">
+        <label for="issue">Describe Your Issue</label>
+        <textarea id="issue" rows="4" required></textarea>
+      </div>
+      <button type="submit">Submit Booking</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  © <span id="year"></span> Caltech Computers | All Rights Reserved
+</footer>
+
+<!-- Popup -->
+<div id="popup">
+  <h3>✅ Booking Successful!</h3>
+  <p>Your repair request has been received.<br>We’ll contact you shortly.</p>
+  <button onclick="closePopup()">OK</button>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const form = document.getElementById('bookingForm');
+const popup = document.getElementById('popup');
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  popup.classList.add('active');
+  form.reset();
+});
+
+function closePopup() {
+  popup.classList.remove('active');
+}
+</script>
+</body>
+</html>

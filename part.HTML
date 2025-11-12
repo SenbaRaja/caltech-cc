@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laptop Parts — Caltech Computers</title>
+<style>
+body {
+  background: #f7f9fc;
+  font-family: "Poppins", sans-serif;
+  color: #222;
+  margin: 0;
+}
+
+/* HEADER */
+.header {
+  background: #0052CC;
+  color: white;
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.header .brand {
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+.logo {
+  background: white;
+  color: #0052CC;
+  border-radius: 50%;
+  padding: 6px 12px;
+  margin-right: 10px;
+  font-weight: bold;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 24px;
+  font-size: 0.95rem;
+}
+nav a.active, nav a:hover {
+  text-decoration: underline;
+}
+
+/* MAIN */
+main {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+h2 {
+  color: #0052CC;
+  text-align: center;
+  margin-bottom: 10px;
+}
+p.sub {
+  text-align: center;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+/* GRID */
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+}
+.part-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+.part-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+.part-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.part-card h3 {
+  color: #0052CC;
+  font-size: 18px;
+  margin: 10px 0 5px;
+}
+.part-card p {
+  margin-bottom: 15px;
+  color: #333;
+  font-weight: 500;
+}
+
+/* FOOTER */
+footer {
+  background: #0052CC;
+  color: white;
+  text-align: center;
+  padding: 14px;
+  margin-top: 40px;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand"><span class="logo">CC</span> Caltech Computers</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="booking.html">Book Repair</a>
+    <a href="parts.html" class="active">Laptop Parts</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <h2>💻 Laptop Parts</h2>
+  <p class="sub">Top-quality laptop components available at Caltech Computers</p>
+
+  <div class="parts-grid">
+    <div class="part-card">
+      <img src="https://snpi.dell.com/snp/images/products/large/en-in~CPA-D4CMT_v1/CPA-D4CMT_v1.jpg" alt="Battery">
+      <h3>Laptop Battery</h3>
+      <p>₹2,499</p>
+    </div>
+
+    <div class="part-card">
+      <img src="https://cdn.vectorstock.com/i/1000v/42/83/laptop-keyboard-letters-and-buttons-vector-19594283.jpg" alt="Keyboard">
+      <h3>Keyboard</h3>
+      <p>₹1,299</p>
+    </div>
+
+    <div class="part-card">
+      <img src="https://media.istockphoto.com/id/469943087/photo/black-laptop-with-icon.jpg?s=612x612&w=0&k=20&c=2EdEdKUHlHP-W-lIlQgf4uq-2VZdjKskO1wBYn62BGw=" alt="Screen">
+      <h3>Display Screen</h3>
+      <p>₹5,999</p>
+    </div>
+
+    <div class="part-card">
+      <img src="https://www.crucial.in/content/dam/crucial/dram-products/laptop/images/web/crucial-ddr4-sodimm-kit-w-shadow-image.psd.transform/small-jpg/img.jpg" alt="RAM">
+      <h3>RAM (8GB DDR4)</h3>
+      <p>₹3,499</p>
+    </div>
+
+    <div class="part-card">
+      <img src="https://t3.ftcdn.net/jpg/03/15/67/52/360_F_315675287_mbsCqFFs1MQ807oFkPDZD6D7xKJwj6AL.jpg" alt="SSD">
+      <h3>SSD (512GB)</h3>
+      <p>₹4,299</p>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/61CI05-GaOL.jpg" alt="Motherboard">
+      <h3>Motherboard</h3>
+      <p>₹9,999</p>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/61BhHTj+MSL._AC_UF1000,1000_QL80_.jpg" alt="Cooling Fan">
+      <h3>Cooling Fan</h3>
+      <p>₹1,199</p>
+    </div>
+
+    <div class="part-card">
+      <img src="https://m.media-amazon.com/images/I/71gAqdcWb4L.jpg" alt="Charger">
+      <h3>Charger</h3>
+      <p>₹1,899</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © <span id="year"></span> Caltech Computers | All Rights Reserved
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services — Caltech Computers</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body {
+  background: #f7f9fc;
+  font-family: "Poppins", sans-serif;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.header {
+  background: #0052CC;
+  color: white;
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.header .brand {
+  font-size: 1.5rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+.logo {
+  background: white;
+  color: #0052CC;
+  border-radius: 50%;
+  padding: 6px 12px;
+  margin-right: 10px;
+  font-weight: bold;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 24px;
+  font-size: 0.95rem;
+}
+nav a.active, nav a:hover {
+  text-decoration: underline;
+}
+
+/* MAIN CONTENT */
+.main-container {
+  flex: 1;
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+h2 {
+  color: #0052CC;
+  text-align: center;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+}
+p.sub {
+  text-align: center;
+  color: #444;
+  margin-bottom: 30px;
+}
+
+.service-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  padding: 25px;
+  margin-bottom: 25px;
+  border-left: 5px solid #008CFF;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+}
+.service-card h3 {
+  color: #0052CC;
+  margin-bottom: 10px;
+}
+
+/* ESTIMATOR */
+.estimator-box {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  margin-top: 40px;
+}
+.estimator-box h4 {
+  color: #0052CC;
+  margin-bottom: 15px;
+}
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #f9fbff;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+#estimateResult {
+  color: #008C55;
+  font-weight: 600;
+}
+
+/* FOOTER */
+footer {
+  background: #0052CC;
+  color: white;
+  text-align: center;
+  padding: 16px;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand"><span class="logo">CC</span> Caltech Computers</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="services.html" class="active">Services</a>
+    <a href="booking.html">Book Repair</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="main-container">
+  <h2>Our Laptop Repair & Services</h2>
+  <p class="sub">We provide trusted, expert-level support for all major laptop brands — fast, reliable, and affordable.</p>
+
+  <div class="service-card">
+    <h3>🔋 Battery Replacement</h3>
+    <p>Original OEM batteries installed with warranty. Typical turnaround: <strong>1–2 days</strong>.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>💻 Screen Replacement</h3>
+    <p>High-quality display panels fitted precisely. Typical turnaround: <strong>2–3 days</strong>.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>⌨️ Keyboard Repair</h3>
+    <p>Key replacements, trackpad fixes, and touch response checks. Typical turnaround: <strong>2 days</strong>.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>🧠 Motherboard Repair</h3>
+    <p>Advanced chip-level repairs handled by certified technicians. Typical turnaround: <strong>5–7 days</strong>.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>💾 Data Recovery</h3>
+    <p>Recover data from corrupted drives, deleted files, and damaged SSDs. Typical turnaround: <strong>3–5 days</strong>.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>⚙️ Software & OS Installation</h3>
+    <p>Reinstall OS, fix boot errors, and update drivers. Typical turnaround: <strong>Same day</strong>.</p>
+  </div>
+
+  <!-- Repair Time Estimator -->
+  <div class="estimator-box">
+    <h4>⏱️ Repair Time Estimator</h4>
+    <select id="problemSelect">
+      <option value="">-- Select a Problem --</option>
+      <option value="battery">Battery Issue</option>
+      <option value="screen">Screen / Display</option>
+      <option value="keyboard">Keyboard</option>
+      <option value="motherboard">Motherboard</option>
+      <option value="data">Data Recovery</option>
+      <option value="software">Software / OS</option>
+      <option value="other">Other</option>
+    </select>
+    <div id="estimateResult">Please choose a problem to get an estimated time.</div>
+  </div>
+</main>
+
+<footer>
+  © <span id="year"></span> Caltech Computers | All Rights Reserved
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const select = document.getElementById("problemSelect");
+const result = document.getElementById("estimateResult");
+
+select.addEventListener("change", () => {
+  const times = {
+    battery: 2,
+    screen: 3,
+    keyboard: 2,
+    motherboard: 7,
+    data: 5,
+    software: 1,
+    other: 3
+  };
+  const val = select.value;
+  if (val) {
+    result.textContent = `Estimated repair time: ${times[val]} day(s).`;
+  } else {
+    result.textContent = "Please choose a problem to get an estimated time.";
+  }
+});
+</script>
+
+</body>
+</html>
